@@ -1,0 +1,25 @@
+# Minimal data model (starter)
+- companys  (id, name, email, telefoon, address)
+- projects  (id, company_id, name, email, telefoon, address, time, status, notes, documents, people_needed, people_id[])
+- users     (id, name, password, role, pay_per_hour)
+- worklogs  (id, project_id, user_id, time)
+- invoices  (id, company_id, project_id)
+
+
+## todo PLANNER
+- login
+- create companys + details
+- see projects for company
+- create project for company
+- add project to time line
+- add employees to project
+
+## todo EMPLOYEE
+- login
+- get work timeline
+- get project details
+- fill in work logs
+
+## todo PLANNER
+- see completed projects
+- send to client company

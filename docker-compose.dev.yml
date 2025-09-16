@@ -1,0 +1,51 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+      target: dev
+    environment:
+      - PORT=4000
+      - SHARED_SECRET=${SHARED_SECRET}
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=1
+    command: sh -c "npm install && npm run dev"
+    volumes:
+      - ./api:/app           # mounts everything (overwrites node_modules path)
+      - /app/node_modules    # anonymous volume where npm will install
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/health"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+      start_period: 2s
+    networks:
+      - internal
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    environment:
+      - PORT=3000
+      - NODE_ENV=development
+      - INTERNAL_API_URL=http://api:4000
+      - SHARED_SECRET=${SHARED_SECRET}
+      # Next/webpack file watching toggles (useful on Docker Desktop/WSL2)
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=1
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./client:/app         # live code
+      - /app/node_modules     # keep container's node_modules
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge

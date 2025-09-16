@@ -1,0 +1,34 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    image: private-api
+    environment:
+      - PORT=4000
+      - SHARED_SECRET=${SHARED_SECRET}
+    expose:            # <— only expose to the internal network, not the host
+      - "4000"
+    networks:
+      - internal
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    image: next-client
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - INTERNAL_API_URL=http://api:4000
+      - SHARED_SECRET=${SHARED_SECRET}
+    ports:
+      - "3000:3000"    # <— only the web app is public
+    depends_on:
+      - api
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge

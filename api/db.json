@@ -1,0 +1,93 @@
+{
+    "companys": [
+        {
+            "id": 1,
+            "name": "a_company_name",
+            "email": "contact_person@mail.com",
+            "telefoon": "9999999999",
+            "address": "BELGIE"
+        }
+    ],
+    "projects": [
+        {
+            "id": 1,
+            "company_id": 1,
+            "name": "first_project",
+            "email": "first_project_contact@mail.com",
+            "telefoon": "8888888888",
+            "address": "WALEN",
+            "time_in_hours": "17",
+            "status": "TO_BE_PLANNED",
+            "notes": "Start the project.",
+            "people_needed": 3
+        },
+        {
+            "id": 2,
+            "company_id": 1,
+            "name": "second_project",
+            "email": "second_project_contact@mail.com",
+            "telefoon": "8888888888",
+            "address": "WALEN",
+            "time_in_hours": "12",
+            "status": "PLANNED",
+            "notes": "Start the project.",
+            "people_needed": 3
+        },
+        {
+            "id": 3,
+            "company_id": 1,
+            "name": "third_project",
+            "email": "third_project_contact@mail.com",
+            "telefoon": "8888888888",
+            "address": "WALEN",
+            "time_in_hours": "12",
+            "status": "FINISHED",
+            "notes": "Start the project.",
+            "people_needed": 3
+        },
+        {
+            "id": 4,
+            "company_id": 1,
+            "name": "fourth_project",
+            "email": "fourth_project_contact@mail.com",
+            "telefoon": "8888888888",
+            "address": "WALEN",
+            "time_in_hours": "12",
+            "status": "FINISHED",
+            "notes": "Start the project.",
+            "people_needed": 3
+        }
+    ],
+    "users": [
+        {
+            "id": 1,
+            "name": "bob",
+            "password": "secure_password",
+            "role": "PLANNER"
+        },
+        {
+            "id": 2,
+            "name": "alice",
+            "password": "secure_password",
+            "role": "EMPLOYEE"
+        }
+    ],
+    "worklogs": [
+        {
+            "id": 1,
+            "project_id": 1,
+            "user_id": "",
+            "time": ""
+        }
+    ],
+    "invoice": [
+        {
+            "project_id": 3,
+            "status": "TO_BE_SEND"
+        },
+        {
+            "project_id": 4,
+            "status": "SEND"
+        }
+    ]
+}
